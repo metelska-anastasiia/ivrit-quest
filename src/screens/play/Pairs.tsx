@@ -4,7 +4,7 @@ import { speak } from '../../audio/speech.ts'
 import type { PairsExercise } from '../../engine/exercises.ts'
 import { shuffle } from '../../engine/random.ts'
 import { Art } from '../../ui/art/index.tsx'
-import { Hebrew } from '../../ui/Hebrew.tsx'
+import { Hebrew, Listen } from '../../ui/Hebrew.tsx'
 import type { ViewProps } from './ExerciseView.tsx'
 
 type Side = 'art' | 'he'
@@ -47,7 +47,14 @@ export function Pairs({ exercise, onAnswer }: ViewProps<PairsExercise>) {
   return (
     <div className="pairs">
       <div>{columns.art.map((p) => <button type="button" key={p.id} data-pair={`art-${p.id}`} className={cls('art', p.id)} disabled={matched.includes(p.id)} onClick={() => tap('art', p.id)} aria-label="Малюнок"><Art art={p.art} /></button>)}</div>
-      <div>{columns.he.map((p) => <button type="button" key={p.id} data-pair={`he-${p.id}`} className={cls('he', p.id)} disabled={matched.includes(p.id)} onClick={() => tap('he', p.id)}><Hebrew text={p.he} size="m" /></button>)}</div>
+      <div>
+        {columns.he.map((p) => (
+          <div key={p.id} className={`${cls('he', p.id)} pair-word`}>
+            <button type="button" data-pair={`he-${p.id}`} disabled={matched.includes(p.id)} onClick={() => tap('he', p.id)}><Hebrew text={p.he} size="m" /></button>
+            <Listen text={p.he} />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

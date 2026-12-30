@@ -233,9 +233,12 @@ main:focus { outline: none; }
 @keyframes drift { 25% { transform: translate(5px, -9px) rotate(2deg); } 50% { transform: translate(-3px, -14px); } 75% { transform: translate(-6px, -5px) rotate(-2deg); } }
 @keyframes burst { to { transform: scale(1.35); opacity: 0; } }
 
-.pairs { flex: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; width: 100%; align-content: center; }
+.pairs { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 16px; width: 100%; align-content: center; }
 .pairs > div { display: grid; gap: 14px; }
 .pair { display: grid; place-items: center; height: clamp(80px, 13dvh, 104px); background: var(--snow); border-radius: 22px; box-shadow: 0 5px 0 var(--edge); }
+.pair-word { display: flex; padding-right: 10px; }
+.pair-word > button:first-child { flex: 1; min-width: 0; height: 100%; border-radius: inherit; }
+.pair-word .listen { width: 46px; height: 46px; margin-bottom: 4px; }
 .pair .art { width: 68px; height: 68px; }
 .pair.is-picked { background: #fff0c2; box-shadow: 0 5px 0 var(--sun-edge); transform: scale(1.04); }
 .pair.is-right { background: #c9edcc; box-shadow: none; opacity: 0.6; }
