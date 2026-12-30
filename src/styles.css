@@ -78,6 +78,7 @@ main:focus { outline: none; }
 }
 .listen:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--teal-edge); }
 .listen-slow { background: var(--snow); color: var(--teal); box-shadow: 0 4px 0 var(--edge); }
+.listen-slow .icon { width: 1.9em; height: 1.9em; }
 .listen-slow:active { box-shadow: 0 1px 0 var(--edge); }
 .listen-big { width: 74px; height: 74px; font-size: 29px; }
 .listen:disabled { opacity: 0.4; }

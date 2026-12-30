@@ -7,7 +7,8 @@ import manifest from './manifest.json'
  */
 const files = manifest as Record<string, { normal: string; slow?: string }>
 const base = new URL('./audio/he/', document.baseURI).href
-const SLOW = 0.6
+const SLOW = 0.45
+const PAUSE_BETWEEN_WORDS = 280
 
 let voice: SpeechSynthesisVoice | undefined
 const listeners = new Set<() => void>()
@@ -76,15 +77,47 @@ export function speak(he: string, slow = false): Promise<void> {
   return speakWithDevice(he, slow)
 }
 
-function speakWithDevice(he: string, slow: boolean): Promise<void> {
-  if (!voice) return Promise.resolve()
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+/**
+ * Some phone voices barely react to `rate`, so slow speech also says a sentence
+ * word by word, with a pause after each word.
+ */
+async function speakWithDevice(he: string, slow: boolean): Promise<void> {
+  const mine = turn
+  // Safari drops an utterance queued in the same tick as cancel().
+  await wait(60)
+  for (const part of slow ? he.split(' ') : [he]) {
+    if (mine !== turn) return
+    const started = await utter(part, slow ? SLOW : 0.9)
+    // A voice that refuses the slow rate still has to say the word.
+    if (!started && slow && mine === turn) await utter(part, 0.8)
+    if (slow) await wait(PAUSE_BETWEEN_WORDS)
+  }
+}
+
+/** Kept here because some browsers drop an utterance nobody refers to, and its events with it. */
+let speaking: SpeechSynthesisUtterance | undefined
+
+/** Resolves to false when the voice did not start at all. */
+function utter(text: string, rate: number): Promise<boolean> {
+  if (!voice) return Promise.resolve(true)
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(he)
+    const u = new SpeechSynthesisUtterance(text)
+    let started = false
+    const mine = turn
+    speaking = u
     u.voice = voice!
     u.lang = 'he-IL'
-    u.rate = slow ? SLOW : 0.9
-    u.onend = u.onerror = () => resolve()
-    // Safari drops an utterance queued in the same tick as cancel().
-    setTimeout(() => speechSynthesis.speak(u), 60)
+    u.rate = rate
+    u.onstart = () => { started = true }
+    u.onend = () => resolve(true)
+    u.onerror = () => resolve(started || mine !== turn)
+    speechSynthesis.speak(speaking)
+    setTimeout(() => {
+      if (started || mine !== turn || speechSynthesis.speaking) return
+      speechSynthesis.cancel()
+      resolve(false)
+    }, 1500)
   })
 }

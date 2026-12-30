@@ -9,7 +9,18 @@ const icons = {
   book: line('M12 6.500C9.500 4.500 6 4.500 3 5.500v13c3-1 6.500-1 9 1 2.500-2 6-2 9-1v-13c-3-1-6.500-1-9 1zM12 6.500v13'),
   user: <><circle cx="12" cy="8" r="4.500" fill="currentColor" /><path d="M3.500 21c.6-5 4-7 8.500-7s7.900 2 8.500 7z" fill="currentColor" /></>,
   sound: <>{solid('M3.500 9.500v5h4l5 4.500V5l-5 4.500z')}{line('M16 9c1.500 1.800 1.500 4.200 0 6M18.800 6.500c3 3.200 3 7.800 0 11')}</>,
-  turtle: <><path d="M3.500 15c0-6 3.600-9 7.800-9s7.700 3 7.700 9z" fill="currentColor" /><path d="M18 15.500h1.500c2.200 0 3-1.600 3-3.200 0-1.500-1-2.300-2.200-2.300-1.300 0-1.800 1-1.800 2M6 15.500V18M15.500 15.500V18" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" /></>,
+  turtle: (
+    <>
+      <g fill="#6cc04a" stroke="#2f6b2a" strokeWidth=".9" strokeLinejoin="round">
+        <path d="M2.600 16.300L.8 18.100l3.300.3z" />
+        <path d="M5 15.500h3.600v3.300a1.100 1.100 0 0 1-1.100 1.100H6.100A1.100 1.100 0 0 1 5 18.800zM12.400 15.500H16v3.300a1.100 1.100 0 0 1-1.100 1.100h-1.400a1.100 1.100 0 0 1-1.100-1.100z" />
+        <path d="M15.500 13.800c1.500-.2 1.700-1.700 1.700-3.300 0-2.200 1.400-3.700 3.200-3.700s3.100 1.400 3.100 3.200c0 1.900-1.300 2.700-2.500 3.100-.6 2.200-2 3.700-4.700 3.700z" />
+      </g>
+      <path d="M2.300 16.600C2.300 10 5.500 6 9.700 6s7.300 4 7.300 10.600z" fill="#0b8a7b" stroke="#07564c" strokeWidth=".9" strokeLinejoin="round" />
+      <path d="M7.700 9h4l1.700 3.300-1.700 3.200h-4L6 12.300zM7.700 9L6.500 7.300M11.700 9l1.200-1.700M13.400 12.300h3M6 12.300H3" fill="none" stroke="#8fe0cf" strokeWidth=".9" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="20.900" cy="9.500" r=".95" fill="#17252a" /><path d="M20.600 11.700c.8.2 1.500 0 2-.6" fill="none" stroke="#17252a" strokeWidth=".7" strokeLinecap="round" />
+    </>
+  ),
   close: line('M6 6l12 12M18 6L6 18'),
   back: line('M14.500 5L8 12l6.500 7'),
   lock: <><rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="currentColor" />{line('M8 10.500V8a4 4 0 0 1 8 0v2.500')}</>,
