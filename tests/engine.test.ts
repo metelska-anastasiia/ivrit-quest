@@ -11,6 +11,7 @@ import { accuracy, answer, next, planLevel, planReview, starsFor, startSession, 
 import { emptyProgress, finishLevel, isMastered, meetWords, recordAnswer } from '../src/state/progress.ts'
 
 const colors = topics.find((t) => t.id === 'colors')!
+const animals = topics.find((t) => t.id === 'animals')!
 const plan = (level: number, seed = 1, audio = true) =>
   planLevel(colors, colors.levels[level - 1], { strength: () => 0, audio, rng: seeded(seed) })
 const exercises = (steps: Step[]) => steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : []))
@@ -45,6 +46,14 @@ describe('content', () => {
     expect(line('apples')).toBe('התפוחים האלה ירוקים')
     expect(line('bananas')).toBe('הבננות האלה צהובות')
   })
+
+  it('animals and their colours agree in gender', () => {
+    const line = (id: string) => animals.sentences.find((s) => s.id === `animals.is-${id}`)!.tokens.map((t) => t.he).join(' ')
+    expect(['cat', 'catShe', 'dog', 'dogShe', 'horse', 'horseShe', 'bull', 'cow', 'mouse', 'parrot'].map(line)).toEqual(
+      ['זה חתול', 'זאת חתולה', 'זה כלב', 'זאת כלבה', 'זה סוס', 'זאת סוסה', 'זה שור', 'זאת פרה', 'זה עכבר', 'זה תוכי'])
+    expect(['dogShe-white', 'cat-orange', 'parrot-green', 'dog-black', 'catShe-black', 'horse-white', 'cow-purple', 'mouse-blue'].map(line)).toEqual(
+      ['זאת כלבה לבנה', 'זה חתול כתום', 'זה תוכי ירוק', 'זה כלב שחור', 'זאת חתולה שחורה', 'זה סוס לבן', 'זאת פרה סגולה', 'זה עכבר כחול'])
+  })
 })
 
 describe('audio', () => {
@@ -67,6 +76,23 @@ describe('planning', () => {
         expect(list[i].targetId).not.toBe(list[i - 1].targetId)
       }
     }
+  })
+
+  it.each(topics.flatMap((t) => t.levels.map((l) => [`${t.id} ${l.id}`, t, l] as const)))('%s: always solvable, with and without sound', (_, t, l) => {
+    const rounds = l.stages.reduce((a, s) => a + s.rounds, 0)
+    for (const seed of seeds) for (const audio of [true, false]) {
+      const list = exercises(planLevel(t, l, { strength: () => 0, audio, rng: seeded(seed) }).steps)
+      expect(list).toHaveLength(rounds)
+      list.forEach(check)
+      const allowed = l.sentences && new Set(l.sentences)
+      for (const e of list) if (allowed && t.sentences.some((s) => s.id === e.targetId)) expect(allowed).toContain(e.targetId)
+      for (let i = 1; i < list.length; i++) expect(list[i].targetId).not.toBe(list[i - 1].targetId)
+    }
+  })
+
+  it('a review of everything never shows the same picture twice', () => {
+    const words = topics.flatMap((t) => t.words), sentences = topics.flatMap((t) => t.sentences)
+    for (const seed of seeds) exercises(planReview(words, sentences, { strength: () => 1, audio: true, rng: seeded(seed), rounds: 20 }).steps).forEach(check)
   })
 
   it('never asks about a word before introducing it', () => {

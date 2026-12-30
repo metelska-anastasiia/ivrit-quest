@@ -24,6 +24,7 @@ export function validateTopic(topic: Topic): string[] {
   for (const level of topic.levels) {
     if (levelIds.has(level.id)) errors.push(`duplicate level ${level.id}`)
     levelIds.add(level.id)
+    for (const id of level.sentences ?? []) if (!sentences.has(id)) errors.push(`level ${level.id}: unknown sentence ${id}`)
     for (const stage of level.stages)
       for (const id of stage.introduce ?? []) {
         if (!words.has(id)) errors.push(`level ${level.id}: unknown word ${id}`)

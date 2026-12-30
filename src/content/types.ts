@@ -55,6 +55,8 @@ export interface Level {
   title: string
   stages: Stage[]
   formats: ExerciseType[]
+  /** Ids of the sentences this level uses. Without it: every sentence made of known words. */
+  sentences?: string[]
 }
 
 export interface Topic {

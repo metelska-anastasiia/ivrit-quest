@@ -98,7 +98,7 @@ export function planLevel(topic: Topic, level: Level, opts: { strength: Strength
     state.fresh = fresh
     state.pool = {
       words: topic.words.filter((w) => known.has(w.id)),
-      sentences: topic.sentences.filter((s) => s.wordIds.every((id) => known.has(id))),
+      sentences: topic.sentences.filter((s) => (level.sentences?.includes(s.id) ?? true) && s.wordIds.every((id) => known.has(id))),
     }
     for (let i = 0; i < stage.rounds; i++) {
       const exercise = pickExercise(state)

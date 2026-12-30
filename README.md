@@ -24,7 +24,7 @@ npm run audio    # записати озвучення, якого бракує
 
 ## Нова тема
 
-1. Створіть `src/content/topics/animals/topic.ts` з `export default` типу `Topic`. Зразок: `colors/topic.ts`. Id слів починаються з id теми: `animals.dog`.
+1. Створіть `src/content/topics/family/topic.ts` з `export default` типу `Topic`. Зразок: `colors/topic.ts`. Id слів починаються з id теми: `family.mother`. Поле `sentences` рівня обмежує, які речення в ньому трапляються (приклад: `animals/topic.ts`).
 2. Додайте малюнки в `art.tsx` поруч. Ключ малюнка збігається з `art.kind` слова.
 3. За бажанням намалюйте `Scene.tsx`. Без нього буде звичайний краєвид.
 4. Запустіть `npm test`: він знайде помилки в контенті. Потім `npm run audio`.

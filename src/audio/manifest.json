@@ -286,5 +286,157 @@
   "שחורות": {
     "normal": "e6ebe3aa853b.mp3",
     "slow": "e6ebe3aa853b-slow.mp3"
+  },
+  "חתולה": {
+    "normal": "65fe3cb3641c.mp3",
+    "slow": "65fe3cb3641c-slow.mp3"
+  },
+  "כלב": {
+    "normal": "45f5fe31d344.mp3",
+    "slow": "45f5fe31d344-slow.mp3"
+  },
+  "כלבה": {
+    "normal": "cf4ec430ed13.mp3",
+    "slow": "cf4ec430ed13-slow.mp3"
+  },
+  "סוס": {
+    "normal": "b1528be01d58.mp3",
+    "slow": "b1528be01d58-slow.mp3"
+  },
+  "סוסה": {
+    "normal": "751474ab8962.mp3",
+    "slow": "751474ab8962-slow.mp3"
+  },
+  "שור": {
+    "normal": "acff02a28c0d.mp3",
+    "slow": "acff02a28c0d-slow.mp3"
+  },
+  "פרה": {
+    "normal": "e2bd9398651d.mp3",
+    "slow": "e2bd9398651d-slow.mp3"
+  },
+  "עכבר": {
+    "normal": "5cd902b712e1.mp3",
+    "slow": "5cd902b712e1-slow.mp3"
+  },
+  "תוכי": {
+    "normal": "15733fd6658b.mp3",
+    "slow": "15733fd6658b-slow.mp3"
+  },
+  "כלבה לבנה": {
+    "normal": "e23bfe9e9526.mp3",
+    "slow": "e23bfe9e9526-slow.mp3"
+  },
+  "חתול כתום": {
+    "normal": "c1c2283d4934.mp3",
+    "slow": "c1c2283d4934-slow.mp3"
+  },
+  "תוכי ירוק": {
+    "normal": "911f0089457e.mp3",
+    "slow": "911f0089457e-slow.mp3"
+  },
+  "כלב שחור": {
+    "normal": "26ac6e5b3d81.mp3",
+    "slow": "26ac6e5b3d81-slow.mp3"
+  },
+  "חתולה שחורה": {
+    "normal": "2bea8857eef4.mp3",
+    "slow": "2bea8857eef4-slow.mp3"
+  },
+  "סוס לבן": {
+    "normal": "700a4e847163.mp3",
+    "slow": "700a4e847163-slow.mp3"
+  },
+  "פרה סגולה": {
+    "normal": "e2e5f515e5de.mp3",
+    "slow": "e2e5f515e5de-slow.mp3"
+  },
+  "עכבר כחול": {
+    "normal": "fa680fae6f65.mp3",
+    "slow": "fa680fae6f65-slow.mp3"
+  },
+  "זה חתול": {
+    "normal": "bf740163bffd.mp3",
+    "slow": "bf740163bffd-slow.mp3"
+  },
+  "זה": {
+    "normal": "081376f2036c.mp3",
+    "slow": "081376f2036c-slow.mp3"
+  },
+  "זאת": {
+    "normal": "16f9d4616e7c.mp3",
+    "slow": "16f9d4616e7c-slow.mp3"
+  },
+  "אלה": {
+    "normal": "9eb3034939ee.mp3",
+    "slow": "9eb3034939ee-slow.mp3"
+  },
+  "זאת חתולה": {
+    "normal": "e43c0ce9c8c8.mp3",
+    "slow": "e43c0ce9c8c8-slow.mp3"
+  },
+  "זה כלב": {
+    "normal": "2294b4847d9b.mp3",
+    "slow": "2294b4847d9b-slow.mp3"
+  },
+  "זאת כלבה": {
+    "normal": "3e07178e9f5f.mp3",
+    "slow": "3e07178e9f5f-slow.mp3"
+  },
+  "זה סוס": {
+    "normal": "16796dd43a19.mp3",
+    "slow": "16796dd43a19-slow.mp3"
+  },
+  "זאת סוסה": {
+    "normal": "41073174ddfb.mp3",
+    "slow": "41073174ddfb-slow.mp3"
+  },
+  "זה שור": {
+    "normal": "8df7ba44b14e.mp3",
+    "slow": "8df7ba44b14e-slow.mp3"
+  },
+  "זאת פרה": {
+    "normal": "32a99244d926.mp3",
+    "slow": "32a99244d926-slow.mp3"
+  },
+  "זה עכבר": {
+    "normal": "b5557d4eb274.mp3",
+    "slow": "b5557d4eb274-slow.mp3"
+  },
+  "זה תוכי": {
+    "normal": "b6f639e8e6c2.mp3",
+    "slow": "b6f639e8e6c2-slow.mp3"
+  },
+  "זאת כלבה לבנה": {
+    "normal": "41d5d7d80cb3.mp3",
+    "slow": "41d5d7d80cb3-slow.mp3"
+  },
+  "זה חתול כתום": {
+    "normal": "002d810116a8.mp3",
+    "slow": "002d810116a8-slow.mp3"
+  },
+  "זה תוכי ירוק": {
+    "normal": "111b2c179f9b.mp3",
+    "slow": "111b2c179f9b-slow.mp3"
+  },
+  "זה כלב שחור": {
+    "normal": "72175603be11.mp3",
+    "slow": "72175603be11-slow.mp3"
+  },
+  "זאת חתולה שחורה": {
+    "normal": "6a7c6d79bee7.mp3",
+    "slow": "6a7c6d79bee7-slow.mp3"
+  },
+  "זה סוס לבן": {
+    "normal": "e9d7666895e4.mp3",
+    "slow": "e9d7666895e4-slow.mp3"
+  },
+  "זאת פרה סגולה": {
+    "normal": "ef94a4d73889.mp3",
+    "slow": "ef94a4d73889-slow.mp3"
+  },
+  "זה עכבר כחול": {
+    "normal": "0823272df528.mp3",
+    "slow": "0823272df528-slow.mp3"
   }
 }

@@ -1,4 +1,4 @@
-import { beforeGap } from '../content/speech.ts'
+import { besideGap } from '../content/speech.ts'
 import {
   joinHebrew, joinUkrainian, type ArtRef, type ExerciseType, type HebrewText, type Sentence, type Word,
 } from '../content/types.ts'
@@ -85,7 +85,9 @@ function sentencePictures(type: ExerciseType, task: string, sound: boolean): For
   return (s, pool, rng) => {
     const recoloured = sample(s.altArt ?? [], 1, rng)
     const other = shuffle(pool.sentences.filter((x) => x.id !== s.id), rng).map((x) => x.art)
-    const wrong = [...recoloured, ...other].slice(0, 3)
+    // Two sentences may share a picture; it must not be offered twice.
+    const seen = new Set([artKey(s.art)])
+    const wrong = [...recoloured, ...other].filter((a) => !seen.has(artKey(a)) && seen.add(artKey(a))).slice(0, 3)
     if (wrong.length < 2) return null
     const solution = solve(s)
     return {
@@ -131,10 +133,9 @@ export const formats: { [K in ExerciseType]: Format<Word> | Format<Sentence> } =
     unit: 'sentence',
     make: (s: Sentence, _pool: Pool, rng: Rng) => {
       const right = s.tokens[s.gap.index]
-      const before = s.gap.index > 0 ? beforeGap(s.tokens, s.gap.index) : undefined
       return {
         ui: 'choice', type: 'gap', task: 'Яке слово сховалося?', targetId: s.id, wordIds: s.wordIds,
-        speakFirst: before, solution: solve(s),
+        speakFirst: besideGap(s.tokens, s.gap.index), solution: solve(s),
         prompt: { kind: 'gap', tokens: s.tokens, index: s.gap.index, art: s.art }, answerId: right.he,
         options: shuffle([right, ...sample(s.gap.distractors, 2, rng)], rng).map((t) => ({ id: t.he, face: he(t) })),
       }

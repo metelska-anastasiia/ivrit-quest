@@ -8,7 +8,7 @@ import { Icon } from './Icon.tsx'
 export function Hebrew({ text, size = 'm' }: { text: HebrewText; size?: 's' | 'm' | 'l' | 'xl' }) {
   const { hints } = useProgress().settings
   return (
-    <span className={`hebrew hebrew-${size}`}>
+    <span className={`hebrew hebrew-${size} ${text.he.includes(' ') ? 'is-phrase' : ''}`}>
       <span lang="he" dir="rtl" className="he">{text.nikud}</span>
       {hints && <span className="hint">[{text.tr}]</span>}
     </span>

@@ -1,5 +1,5 @@
 import { findTopic, mapPlaces } from '../content/registry.ts'
-import { starsIn } from '../state/journey.ts'
+import { nextStep, starsIn } from '../state/journey.ts'
 import { useProgress } from '../state/progress.ts'
 import { Art } from '../ui/art/index.tsx'
 import { FoxHead } from '../ui/Fox.tsx'
@@ -13,7 +13,7 @@ export default function TopicMap() {
   const p = useProgress()
   const height = mapPlaces.length * STEP + 8
   const points = mapPlaces.map((_, i) => ({ x: XS[i % XS.length], y: ((i * STEP + 24) / height) * 100 }))
-  const current = mapPlaces.findLast((m) => m.ready)?.id
+  const current = nextStep(p)?.topic.id ?? mapPlaces.findLast((m) => m.ready)?.id
   return (
     <main className="topics">
       <header className="top"><h1>Карта пригод</h1></header>

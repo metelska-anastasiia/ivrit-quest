@@ -388,3 +388,18 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Animals the child has not met yet are only shadows on the farm. */
+.farm-animal { transition: filter 1.2s, opacity 1.2s; }
+.farm-animal.is-shadow { filter: brightness(0); opacity: 0.16; }
+
+/* A two-word phrase stays on one line inside answer buttons and pair cards. */
+.pair .is-phrase, .option .is-phrase { font-size: clamp(21px, 6.900vw, 28px); }
+.pair .is-phrase .he, .option .is-phrase .he { white-space: nowrap; }
+.pair .is-phrase .hint { font-size: 14px; }
+@media (max-width: 350px) {
+  .pair-word .is-phrase { font-size: 19px; }
+  .intro .hebrew-xl.is-phrase { font-size: 34px; }
+  .example .is-phrase { font-size: 18px; }
+  .example .is-phrase .hint { font-size: 14px; }
+}
