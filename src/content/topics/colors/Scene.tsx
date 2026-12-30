@@ -9,6 +9,7 @@ export default function ColorsScene({ painted, complete }: SceneProps) {
   const outline = painted.has('colors.white') ? 'none' : '#C2CFD4'
   const trees: [number, number, number][] = [[42, 470, 1], [350, 610, 0.9]]
   return (
+    <>
     <svg viewBox="0 0 390 780" className="scene" aria-hidden="true">
       <rect width="390" height="780" {...p('blue', '#AEE1F5', '#EDF2F3')} />
       {complete && (
@@ -50,5 +51,7 @@ export default function ColorsScene({ painted, complete }: SceneProps) {
         <circle cx="13" cy="19" r="3" {...p('yellow', '#FFD230', '#EDF2F3')} /><circle cx="27" cy="19" r="3" {...p('yellow', '#FFD230', '#EDF2F3')} />
       </g>
     </svg>
+    <div className="scene-ground" style={{ background: painted.has('colors.green') ? '#58AB49' : '#C8D4D8' }} />
+    </>
   )
 }

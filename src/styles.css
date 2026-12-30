@@ -86,12 +86,18 @@ main:focus { outline: none; }
 .listen-pair { display: inline-flex; gap: 14px; align-items: center; }
 @keyframes beat { to { transform: scale(1.25); } }
 
-/* Tabs */
-.tabs { display: flex; background: var(--snow); padding: 6px 8px calc(6px + var(--safe-b)); position: relative; z-index: 5; }
-.tabs a { flex: 1; min-height: 54px; display: grid; place-items: center; align-content: center; gap: 1px; font-size: 15px; color: var(--ink-soft); }
+/* Tabs: a white capsule floating over the page */
+.app { --bar-gap: max(14px, var(--safe-b)); --bar: calc(78px + var(--bar-gap)); }
+.tabs { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: var(--bar-gap); height: 70px; padding: 5px; display: flex; border-radius: 35px; background: var(--snow); box-shadow: 0 8px 24px rgb(23 63 73 / 0.24); }
+.tabs a { position: relative; flex: 1; display: grid; place-items: center; align-content: center; gap: 1px; border-radius: 30px; font-size: 15px; line-height: 1.2; }
 .tabs .icon { width: 28px; height: 28px; }
-.tabs a[aria-current] { color: var(--teal); }
-.tabs a[aria-current] .icon { transform: scale(1.18) translateY(-1px); }
+.tab-spot { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / 4); border-radius: 30px; background: #d5ebf3; transition: transform 0.32s cubic-bezier(0.3, 1.2, 0.5, 1); }
+/* Room at the end of a page, so that its last item scrolls clear of the capsule. */
+.app > main:has(+ .tabs) { scroll-padding-bottom: var(--bar); }
+.app > main:has(+ .tabs)::after { content: ''; display: block; flex: none; height: var(--bar); }
+.app > .topics:has(+ .tabs)::after { height: calc(var(--bar) + 40px); }
+.app > .profile:has(+ .tabs)::after { margin: 0 -18px; background: var(--snow); }
+.app > .profile:has(+ .tabs) { padding-bottom: 0; }
 
 .top { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: calc(8px + var(--safe-t)) 16px 8px; }
 .top .round { margin-left: -10px; }
@@ -150,6 +156,8 @@ main:focus { outline: none; }
 /* Level map */
 .level-box { position: relative; aspect-ratio: 1 / 2; }
 .level-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The scene's ground goes on under the floating tabs. */
+.scene-ground { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: calc(var(--bar) + 1px); transition: background 1.6s ease-in-out; }
 .trail .road { stroke-width: 7; }
 .trail .road-dots { stroke-width: 1; stroke-dasharray: 0.1 3.4; }
 .paintable { transition: fill 1.6s ease-in-out; }
@@ -340,7 +348,7 @@ main:focus { outline: none; }
 .bar i { display: block; height: 100%; background: var(--sun); }
 .profile .facts { margin: 20px 0 24px; }
 .profile h2 { margin-bottom: 14px; }
-.grown-ups { margin: 32px -18px -30px; padding: 22px 18px 30px; background: var(--snow); display: grid; gap: 12px; font-size: 17px; font-weight: 600; }
+.grown-ups { margin: 32px -18px 0; padding: 22px 18px 30px; background: var(--snow); display: grid; gap: 12px; font-size: 17px; font-weight: 600; }
 .grown-ups h2 { margin: 0; }
 .grown-ups p { line-height: 1.4; color: var(--ink-soft); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; text-align: left; }
@@ -375,7 +383,7 @@ main:focus { outline: none; }
   .has-example .hebrew-xl { font-size: 36px; }
   .has-example .uk { font-size: 23px; }
 }
-@media (max-width: 350px) { .hebrew-s { font-size: 20px; } .gap-line { font-size: 27px; } }
+@media (max-width: 350px) { .btn-xl { font-size: 24px; padding-inline: 14px; } .hebrew-s { font-size: 20px; } .gap-line { font-size: 27px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
