@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:single": "node scripts/build-single.ts",
     "preview": "vite preview --host",
     "test": "vitest run",
     "audio": "NODE_USE_ENV_PROXY=1 node scripts/generate-audio.ts"
