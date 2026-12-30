@@ -1,5 +1,5 @@
 /** Packs the whole game into one html file (dist-single/index.html) for hosts that take a single page. */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { build } from 'vite'
 
@@ -23,6 +23,7 @@ css = css.replace(/@font-face\s*\{[^}]*\}/g, (face) => {
   const letters = /Rubik/.test(face) ? 'אA' : 'жїґA'
   return [...letters].some((c) => covers(c.charCodeAt(0))) ? face : ''
 })
+const recordings = Object.fromEntries(readdirSync('public/audio/he').map((f) => [f, readFileSync(`public/audio/he/${f}`, 'base64')]))
 const html = `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -34,6 +35,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <div id="root"></div>
+<script>globalThis.__ivritAudio = ${JSON.stringify(recordings)}</script>
 <script type="module">${js.replace(/<\/script/gi, '<\\/script')}</script>
 </body>
 </html>

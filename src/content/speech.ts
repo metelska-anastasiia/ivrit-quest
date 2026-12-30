@@ -1,5 +1,9 @@
 import { joinHebrew, type HebrewText, type Topic } from './types.ts'
 
+/** Phrases spoken outside the topics: the sound check in the profile. */
+export const greeting: HebrewText = { he: 'שלום', nikud: 'שָׁלוֹם', tr: 'шало́м' }
+export const extraSpeech = [greeting]
+
 /** The part of a sentence before the gap: safe to play without giving the answer away. */
 export const beforeGap = (tokens: HebrewText[], index: number) => joinHebrew(tokens.slice(0, index))
 

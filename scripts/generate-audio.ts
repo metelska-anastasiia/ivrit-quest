@@ -13,13 +13,13 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { collectSpeech } from '../src/content/speech.ts'
+import { collectSpeech, extraSpeech } from '../src/content/speech.ts'
 import type { Topic } from '../src/content/types.ts'
 
 const root = join(import.meta.dirname, '..')
 const out = join(root, 'public/audio/he')
 const manifestPath = join(root, 'src/audio/manifest.json')
-const voice = process.env.GOOGLE_TTS_VOICE ?? 'he-IL-Wavenet-A'
+const voice = process.env.GOOGLE_TTS_VOICE ?? 'he-IL-Wavenet-C'
 // Only these two families are allowed; Gemini, Chirp and the others are priced differently.
 if (!/^he-IL-(Standard|Wavenet)-[A-Z]$/.test(voice)) throw new Error(`Voice "${voice}" is not allowed: use he-IL-Standard-* or he-IL-Wavenet-*`)
 const key = process.env.GOOGLE_TTS_API_KEY?.trim()
@@ -43,7 +43,7 @@ async function record(text: string, speakingRate: number): Promise<Buffer> {
   return Buffer.from(((await res.json()) as { audioContent: string }).audioContent, 'base64')
 }
 
-const texts = new Set<string>()
+const texts = new Set<string>(extraSpeech.map((t) => t.he))
 for (const dir of readdirSync(join(root, 'src/content/topics'))) {
   const file = join(root, 'src/content/topics', dir, 'topic.ts')
   if (existsSync(file)) collectSpeech(((await import(file)) as { default: Topic }).default).forEach((t) => texts.add(t))
@@ -55,7 +55,7 @@ for (const text of texts) {
   if (old && !all && existsSync(join(out, old.normal))) continue
   const name = createHash('sha1').update(text).digest('hex').slice(0, 12)
   writeFileSync(join(out, `${name}.mp3`), await record(text, 0.92))
-  writeFileSync(join(out, `${name}-slow.mp3`), await record(text, 0.6))
+  writeFileSync(join(out, `${name}-slow.mp3`), await record(text, 0.8))
   manifest[text] = { normal: `${name}.mp3`, slow: `${name}-slow.mp3` }
   // Saved after every phrase, so an interrupted run continues where it stopped.
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')

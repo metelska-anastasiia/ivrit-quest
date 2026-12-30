@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import manifest from '../src/audio/manifest.json'
+import { collectSpeech, extraSpeech } from '../src/content/speech.ts'
 import { topics } from '../src/content/registry.ts'
 import type { Topic } from '../src/content/types.ts'
 import { validateTopic } from '../src/content/validate.ts'
@@ -41,6 +44,14 @@ describe('content', () => {
     expect(line('sheep')).toBe('הכבשה הזאת לבנה')
     expect(line('apples')).toBe('התפוחים האלה ירוקים')
     expect(line('bananas')).toBe('הבננות האלה צהובות')
+  })
+})
+
+describe('audio', () => {
+  it('every phrase has a normal and a slow recording', () => {
+    const files = manifest as Record<string, { normal: string; slow?: string }>
+    for (const he of [...topics.flatMap(collectSpeech), ...extraSpeech.map((t) => t.he)])
+      for (const name of [files[he]?.normal, files[he]?.slow]) expect(existsSync(`public/audio/he/${name}`), he).toBe(true)
   })
 })
 

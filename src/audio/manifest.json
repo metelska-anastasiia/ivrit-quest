@@ -1,1 +1,290 @@
-{}
+{
+  "שלום": {
+    "normal": "9e4a90a09b7b.mp3",
+    "slow": "9e4a90a09b7b-slow.mp3"
+  },
+  "אדום": {
+    "normal": "252974a70cac.mp3",
+    "slow": "252974a70cac-slow.mp3"
+  },
+  "כחול": {
+    "normal": "522003b3a9e9.mp3",
+    "slow": "522003b3a9e9-slow.mp3"
+  },
+  "ירוק": {
+    "normal": "08d4f99e4112.mp3",
+    "slow": "08d4f99e4112-slow.mp3"
+  },
+  "צהוב": {
+    "normal": "1aabdee4499c.mp3",
+    "slow": "1aabdee4499c-slow.mp3"
+  },
+  "כתום": {
+    "normal": "12dd446418fc.mp3",
+    "slow": "12dd446418fc-slow.mp3"
+  },
+  "סגול": {
+    "normal": "f4e9974414d1.mp3",
+    "slow": "f4e9974414d1-slow.mp3"
+  },
+  "לבן": {
+    "normal": "0cc33a3d8264.mp3",
+    "slow": "0cc33a3d8264-slow.mp3"
+  },
+  "שחור": {
+    "normal": "98dc69306770.mp3",
+    "slow": "98dc69306770-slow.mp3"
+  },
+  "תפוח": {
+    "normal": "fb7aa84bd9dc.mp3",
+    "slow": "fb7aa84bd9dc-slow.mp3"
+  },
+  "תפוז": {
+    "normal": "88c5fe035b5f.mp3",
+    "slow": "88c5fe035b5f-slow.mp3"
+  },
+  "כדור": {
+    "normal": "77bc24a64050.mp3",
+    "slow": "77bc24a64050-slow.mp3"
+  },
+  "בננה": {
+    "normal": "c2326b6d4b87.mp3",
+    "slow": "c2326b6d4b87-slow.mp3"
+  },
+  "חתול": {
+    "normal": "ef79336ea9ac.mp3",
+    "slow": "ef79336ea9ac-slow.mp3"
+  },
+  "כבשה": {
+    "normal": "afc322d5217e.mp3",
+    "slow": "afc322d5217e-slow.mp3"
+  },
+  "פרח": {
+    "normal": "0ccd9e8e5507.mp3",
+    "slow": "0ccd9e8e5507-slow.mp3"
+  },
+  "תפוחים": {
+    "normal": "052d75138630.mp3",
+    "slow": "052d75138630-slow.mp3"
+  },
+  "בננות": {
+    "normal": "8f4576896eff.mp3",
+    "slow": "8f4576896eff-slow.mp3"
+  },
+  "התפוח הזה אדום": {
+    "normal": "9c679ba3d1ed.mp3",
+    "slow": "9c679ba3d1ed-slow.mp3"
+  },
+  "התפוח הזה": {
+    "normal": "abd126c7f3cd.mp3",
+    "slow": "abd126c7f3cd-slow.mp3"
+  },
+  "התפוח": {
+    "normal": "1a6a45c9c736.mp3",
+    "slow": "1a6a45c9c736-slow.mp3"
+  },
+  "הזה": {
+    "normal": "2ca6cf73762a.mp3",
+    "slow": "2ca6cf73762a-slow.mp3"
+  },
+  "התפוז הזה כתום": {
+    "normal": "a8d4a8d3518d.mp3",
+    "slow": "a8d4a8d3518d-slow.mp3"
+  },
+  "התפוז הזה": {
+    "normal": "c24311bdf4b2.mp3",
+    "slow": "c24311bdf4b2-slow.mp3"
+  },
+  "התפוז": {
+    "normal": "f937b23a6d83.mp3",
+    "slow": "f937b23a6d83-slow.mp3"
+  },
+  "הכדור הזה כחול": {
+    "normal": "822946798722.mp3",
+    "slow": "822946798722-slow.mp3"
+  },
+  "הכדור הזה": {
+    "normal": "0f8b1036fea0.mp3",
+    "slow": "0f8b1036fea0-slow.mp3"
+  },
+  "הכדור": {
+    "normal": "95fbc8674b8d.mp3",
+    "slow": "95fbc8674b8d-slow.mp3"
+  },
+  "הבננה הזאת צהובה": {
+    "normal": "7fbb506815c6.mp3",
+    "slow": "7fbb506815c6-slow.mp3"
+  },
+  "הבננה הזאת": {
+    "normal": "d42467b5e026.mp3",
+    "slow": "d42467b5e026-slow.mp3"
+  },
+  "הבננה": {
+    "normal": "91c8085c2e27.mp3",
+    "slow": "91c8085c2e27-slow.mp3"
+  },
+  "הזאת": {
+    "normal": "b4a237be18b3.mp3",
+    "slow": "b4a237be18b3-slow.mp3"
+  },
+  "צהובה": {
+    "normal": "bb4abfacde84.mp3",
+    "slow": "bb4abfacde84-slow.mp3"
+  },
+  "אדומה": {
+    "normal": "8d76cd6cb1de.mp3",
+    "slow": "8d76cd6cb1de-slow.mp3"
+  },
+  "כחולה": {
+    "normal": "e222fe4ff4e2.mp3",
+    "slow": "e222fe4ff4e2-slow.mp3"
+  },
+  "ירוקה": {
+    "normal": "5ebb98fdd6da.mp3",
+    "slow": "5ebb98fdd6da-slow.mp3"
+  },
+  "כתומה": {
+    "normal": "9051d361e997.mp3",
+    "slow": "9051d361e997-slow.mp3"
+  },
+  "סגולה": {
+    "normal": "f57e81a1f38a.mp3",
+    "slow": "f57e81a1f38a-slow.mp3"
+  },
+  "לבנה": {
+    "normal": "7fd1262f1cf2.mp3",
+    "slow": "7fd1262f1cf2-slow.mp3"
+  },
+  "שחורה": {
+    "normal": "2f2c81cbe560.mp3",
+    "slow": "2f2c81cbe560-slow.mp3"
+  },
+  "החתול הזה שחור": {
+    "normal": "302ee8f7976f.mp3",
+    "slow": "302ee8f7976f-slow.mp3"
+  },
+  "החתול הזה": {
+    "normal": "49efa0b4b912.mp3",
+    "slow": "49efa0b4b912-slow.mp3"
+  },
+  "החתול": {
+    "normal": "42c132fe959a.mp3",
+    "slow": "42c132fe959a-slow.mp3"
+  },
+  "הכבשה הזאת לבנה": {
+    "normal": "b667acf4ccb0.mp3",
+    "slow": "b667acf4ccb0-slow.mp3"
+  },
+  "הכבשה הזאת": {
+    "normal": "20ef8079bad0.mp3",
+    "slow": "20ef8079bad0-slow.mp3"
+  },
+  "הכבשה": {
+    "normal": "2176a3bc3a3f.mp3",
+    "slow": "2176a3bc3a3f-slow.mp3"
+  },
+  "הפרח הזה סגול": {
+    "normal": "96eb79b8b95e.mp3",
+    "slow": "96eb79b8b95e-slow.mp3"
+  },
+  "הפרח הזה": {
+    "normal": "69fbd33abde9.mp3",
+    "slow": "69fbd33abde9-slow.mp3"
+  },
+  "הפרח": {
+    "normal": "acd985918560.mp3",
+    "slow": "acd985918560-slow.mp3"
+  },
+  "התפוחים האלה ירוקים": {
+    "normal": "0bd71622cd7f.mp3",
+    "slow": "0bd71622cd7f-slow.mp3"
+  },
+  "התפוחים האלה": {
+    "normal": "4d2dcbd827d5.mp3",
+    "slow": "4d2dcbd827d5-slow.mp3"
+  },
+  "התפוחים": {
+    "normal": "6ecf014e3879.mp3",
+    "slow": "6ecf014e3879-slow.mp3"
+  },
+  "האלה": {
+    "normal": "6bbaa573660e.mp3",
+    "slow": "6bbaa573660e-slow.mp3"
+  },
+  "ירוקים": {
+    "normal": "293d0ee10381.mp3",
+    "slow": "293d0ee10381-slow.mp3"
+  },
+  "אדומים": {
+    "normal": "39fc92abe909.mp3",
+    "slow": "39fc92abe909-slow.mp3"
+  },
+  "כחולים": {
+    "normal": "5c2b5545111f.mp3",
+    "slow": "5c2b5545111f-slow.mp3"
+  },
+  "צהובים": {
+    "normal": "1d5737ed9cad.mp3",
+    "slow": "1d5737ed9cad-slow.mp3"
+  },
+  "כתומים": {
+    "normal": "bb07833b4283.mp3",
+    "slow": "bb07833b4283-slow.mp3"
+  },
+  "סגולים": {
+    "normal": "0c1ab0e70a90.mp3",
+    "slow": "0c1ab0e70a90-slow.mp3"
+  },
+  "לבנים": {
+    "normal": "b80c8770742e.mp3",
+    "slow": "b80c8770742e-slow.mp3"
+  },
+  "שחורים": {
+    "normal": "bc44a553cf43.mp3",
+    "slow": "bc44a553cf43-slow.mp3"
+  },
+  "הבננות האלה צהובות": {
+    "normal": "1932d8bc5771.mp3",
+    "slow": "1932d8bc5771-slow.mp3"
+  },
+  "הבננות האלה": {
+    "normal": "ee5171e0af95.mp3",
+    "slow": "ee5171e0af95-slow.mp3"
+  },
+  "הבננות": {
+    "normal": "82c6c198cab3.mp3",
+    "slow": "82c6c198cab3-slow.mp3"
+  },
+  "צהובות": {
+    "normal": "257ddbf31497.mp3",
+    "slow": "257ddbf31497-slow.mp3"
+  },
+  "אדומות": {
+    "normal": "9ce05331b631.mp3",
+    "slow": "9ce05331b631-slow.mp3"
+  },
+  "כחולות": {
+    "normal": "6a712ec4fd4b.mp3",
+    "slow": "6a712ec4fd4b-slow.mp3"
+  },
+  "ירוקות": {
+    "normal": "8c5dddbf7202.mp3",
+    "slow": "8c5dddbf7202-slow.mp3"
+  },
+  "כתומות": {
+    "normal": "4325b6c071b1.mp3",
+    "slow": "4325b6c071b1-slow.mp3"
+  },
+  "סגולות": {
+    "normal": "f6b03cdbf584.mp3",
+    "slow": "f6b03cdbf584-slow.mp3"
+  },
+  "לבנות": {
+    "normal": "8c1ccf318648.mp3",
+    "slow": "8c1ccf318648-slow.mp3"
+  },
+  "שחורות": {
+    "normal": "e6ebe3aa853b.mp3",
+    "slow": "e6ebe3aa853b-slow.mp3"
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useVoiceStatus } from '../audio/speech.ts'
 import { allWords } from '../content/registry.ts'
+import { greeting } from '../content/speech.ts'
 import { awards } from '../engine/awards.ts'
 import { totalStars } from '../state/journey.ts'
 import { emptyProgress, rank, update, useProgress, type Progress } from '../state/progress.ts'
@@ -8,8 +9,6 @@ import { FoxHead } from '../ui/Fox.tsx'
 import { Listen } from '../ui/Hebrew.tsx'
 import { Icon } from '../ui/Icon.tsx'
 import { isApple, isInstalled, useInstallPrompt } from '../ui/install.ts'
-
-const hello = { he: 'שלום', nikud: 'שָׁלוֹם', tr: 'шало́м' }
 
 export default function Profile() {
   const p = useProgress()
@@ -43,7 +42,7 @@ export default function Profile() {
         <Switch label="Звуки гри" on={p.settings.effects} flip={setting('effects')} />
         <div className="row">
           <span>{voice === 'files' ? 'Озвучення: записані файли' : voice === 'device' ? 'Озвучення: голос цього пристрою' : 'Голосу івритом немає'}</span>
-          <Listen text={hello} />
+          <Listen text={greeting} />
         </div>
         {voice === 'none' && (
           <p>{isApple()

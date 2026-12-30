@@ -7,6 +7,9 @@ import manifest from './manifest.json'
  */
 const files = manifest as Record<string, { normal: string; slow?: string }>
 const base = new URL('./audio/he/', document.baseURI).href
+/** The single-file build carries the recordings inside the page, as base64 by file name. */
+const embedded = (globalThis as { __ivritAudio?: Record<string, string> }).__ivritAudio
+const source = (name: string) => (embedded?.[name] ? `data:audio/mpeg;base64,${embedded[name]}` : base + name)
 const SLOW = 0.45
 const PAUSE_BETWEEN_WORDS = 280
 
@@ -53,10 +56,12 @@ export function unlockAudio() {
 }
 
 let turn = 0
+let finish: (() => void) | undefined
 
 export function stopSpeaking() {
   turn++
   player.pause()
+  finish?.()
   window.speechSynthesis?.cancel()
 }
 
@@ -67,11 +72,13 @@ export function speak(he: string, slow = false): Promise<void> {
   const file = files[he]
   if (file) {
     return new Promise((resolve) => {
-      player.onended = player.onpause = () => resolve()
-      player.onerror = () => { if (mine === turn) void speakWithDevice(he, slow).then(resolve); else resolve() }
-      player.src = base + (slow && file.slow ? file.slow : file.normal)
-      player.playbackRate = slow && !file.slow ? 0.75 : 1
-      player.play().catch(() => resolve())
+      finish = resolve
+      player.onended = () => resolve()
+      // A file that cannot be loaded falls back to the phone's Hebrew voice.
+      player.onerror = () => { if (mine === turn) void speakWithDevice(he, slow).then(resolve) }
+      player.src = source(slow && file.slow ? file.slow : file.normal)
+      player.playbackRate = slow && !file.slow ? 0.8 : 1
+      player.play().catch((e: Error) => { if (e.name === 'NotAllowedError') resolve() })
     })
   }
   return speakWithDevice(he, slow)
