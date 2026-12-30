@@ -22,7 +22,7 @@ const manifestPath = join(root, 'src/audio/manifest.json')
 const voice = process.env.GOOGLE_TTS_VOICE ?? 'he-IL-Wavenet-A'
 // Only these two families are allowed; Gemini, Chirp and the others are priced differently.
 if (!/^he-IL-(Standard|Wavenet)-[A-Z]$/.test(voice)) throw new Error(`Voice "${voice}" is not allowed: use he-IL-Standard-* or he-IL-Wavenet-*`)
-const key = process.env.GOOGLE_TTS_API_KEY
+const key = process.env.GOOGLE_TTS_API_KEY?.trim()
 const all = process.argv.includes('--all')
 
 type Manifest = Record<string, { normal: string; slow?: string }>

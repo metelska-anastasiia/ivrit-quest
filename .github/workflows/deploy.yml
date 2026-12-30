@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # to save newly recorded audio
   pages: write
   id-token: write
 concurrency:
@@ -24,6 +24,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Records only phrases that have no file yet. Without the secret, or if Google
+      # refuses, the game is still published and uses the phone's Hebrew voice.
+      - name: Record missing Hebrew audio
+        continue-on-error: true
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: |
+          if [ -z "$GOOGLE_TTS_API_KEY" ]; then echo "::notice::No GOOGLE_TTS_API_KEY secret, skipping"; exit 0; fi
+          status=0; npm run audio || status=$?
+          git add public/audio src/audio/manifest.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record Hebrew audio"
+            git push
+          fi
+          exit $status
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

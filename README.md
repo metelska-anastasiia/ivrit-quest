@@ -41,6 +41,8 @@ npm run audio    # записати озвучення, якого бракує
 GOOGLE_TTS_API_KEY=... npm run audio
 ```
 
+Найпростіше: додайте ключ у репозиторій як секрет `GOOGLE_TTS_API_KEY` (Settings → Secrets and variables → Actions). Тоді GitHub сам запише нові фрази під час публікації.
+
 Власні записи: покладіть файли в `public/audio/he` і впишіть їх у `src/audio/manifest.json`.
 
 ## Публікація
